@@ -3,7 +3,7 @@ CREATE TABLE customers (
     customer_unique_id VARCHAR(32) NOT NULL,
     customer_zip_code_prefix VARCHAR(5),
     customer_city VARCHAR(100),
-    customer_state CHAR(2)
+    customer_state char(2)
 );
 
 
@@ -38,13 +38,13 @@ CREATE TABLE sellers (
     seller_id varchar(32) PRIMARY KEY,
     seller_zip_code_prefix varchar(5),
     seller_city varchar(100) not null,
-    seller_state varchar(2) not null
+    seller_state char(2) not null
 
 );
  --order_id","order_item_id","product_id","seller_id","shipping_limit_date","price","freight_value"--
 CREATE TABLE order_items (
    order_id varchar(32) not null,
-   order_item_id integer not null,
+   order_item_id integer not null check(order_item_id > 0),
    product_id varchar(32) not null,
    seller_id varchar(32) not null,
    FOREIGN key (product_id) REFERENCES products(product_id),
@@ -61,7 +61,7 @@ CREATE TABLE order_reviews (
    review_id varchar(32) not null,
    order_id varchar(32) not null ,
    FOREIGN KEY(order_id) REFERENCES orders(order_id),
-   review_score  integer,
+   review_score  smallint check(review_score BETWEEN 0 and 6),
    review_comment_title text,
    review_comment_message text,
    review_creation_date timestamp,

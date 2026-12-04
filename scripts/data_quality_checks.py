@@ -25,7 +25,7 @@ for filename,keys in key_checks.items():
     null_count=df[keys].isnull().any(axis=1).sum()
     print("filename",filename)
     print("candidate keys",keys)
-    print("duplciated values count is ",duplicated_count)
+    print("duplicated values count is ",duplicated_count)
     print("null values count is ",null_count)
 
 

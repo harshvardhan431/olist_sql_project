@@ -11,7 +11,7 @@ logger=logging.getLogger(__name__)
 class AuditReport:
     file_name:str
     no_of_rows:int
-    columns: list[str]=field(default_factory=list)
+    columns: list[str]=field(default_factory=list)#default factory creates a  new empty list for each instance of item
     missing_values: dict[str,int]=field(default_factory=dict)
     extra_values: int = 0
 
